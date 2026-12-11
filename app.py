@@ -53,15 +53,18 @@ def formDelete():
 
 @app.route('/deletePerson', methods=['POST'])
 def deletePerson():
-    # Récupération de l'id saisi (numéro de ligne affiché à partir de 1)
-    idx = int(request.form['id']) - 1
+    # Récupère toutes les cases cochées du tableau (TP4 Étape 7 + Flask request.form)
+    ids = request.form.getlist('id')
 
-    # Cours Slide 35 : Vérification que l'indice est valide avant suppression
-    if 0 <= idx < len(persons):
-        # Cours Slide 27 : Suppression de l'élément à l'indice idx avec pop()
-        persons.pop(idx)
+    # Convertit les numéros affichés en indices, puis trie à l’envers avant pop()
+    indices = sorted((int(person_id) - 1 for person_id in ids), reverse=True)
 
-    # Redirection vers '/' (TP6 Slide 8)
+    for idx in indices:
+        # Vérifie que l’indice existe avant de supprimer l’objet
+        if 0 <= idx < len(persons):
+            persons.pop(idx)
+
+    # Redirection vers la page d’accueil
     return redirect('/')
 # Route '/dataJson' : Affiche le JSON des 3 variables (TP6 Slide 9)
 # Cours Slide 33 : Encodage en JSON avec json.dumps()

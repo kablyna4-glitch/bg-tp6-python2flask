@@ -47,6 +47,9 @@ td {
 
 .col_number { width: 60px; text-align: center; }
 .col_text   { text-align: left; }
+.col_chkbox { width: 80px; text-align: center; }
+.selected { background: #dff0fa; }
+th input[type="checkbox"] { vertical-align: middle; }
 
 #container_summary {
     display: flex;
@@ -96,6 +99,38 @@ td {
     word-break: break-word;
 }
 
+#form_add_top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+#form_add_top .form_group {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    margin: 0;
+}
+
+#form_add_top .form_label {
+    margin-right: 6px;
+}
+
+#form_add_top .form_field {
+    width: 100%;
+    min-width: 0;
+}
+
+#form_add_top .btn-add {
+    height: 38px;
+    flex-shrink: 0;
+}
+
 @media print {
-    #search_container, #container_btn { display: none; }
+    #form_add_top, #search_container, #container_btn { display: none; }
+    th:last-child, td:last-child { display: none; }
+    .selected { background: none; }
 }
