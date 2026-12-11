@@ -1,27 +1,27 @@
 <!DOCTYPE html>
-<!--
-  Template formDelete.html (TP6 Slide 8)
-  Références Cours : Slide 131 (Formulaire POST)
--->
+<!-- Formulaire de suppression d'une personne (route "/formDelete"). Fichier dans "templates" (slide 115). -->
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Supprimer une personne - TP6</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Supprimer une personne</title>
+    <!-- Fichier CSS dans le dossier "static" (slide 115) -->
+    <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-    <div id="table_container" class="form_page">
-        <h2>Supprimer une personne</h2>
-        <!-- TP6 Slide 8 : action="/deletePerson", method="POST", name="id" -->
+    <div class="container formBox">
+        <!-- action = route qui reçoit les données (slide 121) ; method="POST" (slides 131-132) -->
         <form action="/deletePerson" method="POST">
-            <div class="form_group">
-                <label class="form_label" for="form_id">ID:</label>
-                <input type="number" name="id" id="form_id" class="form_field" required>
-            </div>
-            <div id="container_btn">
-                <button type="submit" class="btn-print">Supprimer</button>
-                <a href="/" class="btn-print btn-link">Annuler</a>
-            </div>
+            <p>
+                <label for="id">ID :</label>
+                <!-- name="id" : lu côté serveur avec request.form["id"] (slide 132). L'ID est le numéro de la ligne (colonne N°) -->
+                <input type="number" id="id" name="id" min="1" required>
+            </p>
+            <p>
+                <!-- Le bouton submit envoie le formulaire vers /deletePerson (slides 121 et 131) -->
+                <input type="submit" value="Supprimer" class="btn btnBleu">
+                <!-- Annuler : lien vers la route "/" (slides 105-108) -->
+                <a href="/" class="btn btnBleu">Annuler</a>
+            </p>
         </form>
     </div>
 </body>
