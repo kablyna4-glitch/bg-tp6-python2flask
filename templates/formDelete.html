@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<!--
+  Template formDelete.html (TP6 Slide 8)
+  Références Cours : Slide 131 (Formulaire POST)
+-->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Supprimer une personne - TP6</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div id="table_container" class="form_page">
+        <h2>Supprimer une personne</h2>
+        <!-- TP6 Slide 8 : action="/deletePerson", method="POST", name="id" -->
+        <form action="/deletePerson" method="POST">
+            <div class="form_group">
+                <label class="form_label" for="form_id">ID:</label>
+                <input type="number" name="id" id="form_id" class="form_field" required>
+            </div>
+            <div id="container_btn">
+                <button type="submit" class="btn-print">Supprimer</button>
+                <a href="/" class="btn-print btn-link">Annuler</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

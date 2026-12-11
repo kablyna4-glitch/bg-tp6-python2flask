@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter une personne - TP6</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div id="table_container" class="form_page">
+        <h2>Ajouter une personne</h2>
+        <!-- TP6 Slide 7 : action="/addPerson", method="POST", name="nom", "prenom", "points" -->
+        <form action="/addPerson" method="POST">
+            <div class="form_group">
+                <label class="form_label" for="form_nom">Nom:</label>
+                <input type="text" name="nom" id="form_nom" class="form_field" required>
+            </div>
+            <div class="form_group">
+                <label class="form_label" for="form_prenom">Prénom:</label>
+                <input type="text" name="prenom" id="form_prenom" class="form_field" required>
+            </div>
+            <div class="form_group">
+                <label class="form_label" for="form_points">Points:</label>
+                <input type="number" name="points" id="form_points" class="form_field" required>
+            </div>
+            <div id="container_btn">
+                <button type="submit" class="btn-print">Ajouter</button>
+                <a href="/" class="btn-print btn-link">Annuler</a>
+            </div>
+        </form>
+    </div>
+</body>
+
+</html>

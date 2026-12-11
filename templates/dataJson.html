@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Console Tableau JSON - TP6</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div id="table_container" class="form_page">
+        <h2>Données JSON</h2>
+        <pre class="json-box">{{ json_data }}</pre>
+        <div id="container_btn">
+            <a href="/" class="btn-print btn-link">Retour</a>
+        </div>
+    </div>
+</body>
+
+</html>
